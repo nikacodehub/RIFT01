@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Navigate, Route, Routes } from "react-router-dom";
+import CanvasBackground from "./CanvasBackground";
+import Footer from "./Footer";
+import Navbar from "./Navbar";
+import BarPage from "./pages/BarPage";
+import EventsPage from "./pages/EventsPage";
+import HomePage from "./pages/HomePage";
+import LineupPage from "./pages/LineupPage";
+import LocationPage from "./pages/LocationPage";
+import ReservePage from "./pages/ReservePage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <main className="app">
+      <CanvasBackground />
+      <Navbar />
+      <Footer />
+
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/lineup" element={<LineupPage />} />
+        <Route path="/bar" element={<BarPage />} />
+        <Route path="/location" element={<LocationPage />} />
+        <Route path="/reserve" element={<ReservePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </main>
   );
 }
 
